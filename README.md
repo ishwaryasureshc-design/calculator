@@ -1,79 +1,7 @@
-<<<<<<< HEAD
-# Getting Started with Create React App
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
-
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-=======
 # calculator
-# Date:14-03-2026
-# Name :
-# Reg No :
+# Date:7-12-2026
+# Name :Ishwarya S
+# Reg No :212225240053
 # AIM
 To develop a Simple Calculator using React.js with clean and responsive design, ensuring a smooth user experience across different screen sizes.
 
@@ -115,7 +43,395 @@ Deploy the website.
 Upload to GitHub Pages for free hosting.
 
 # PROGRAM
+calculator.css
+```
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+}
+
+.calculator {
+  width: 320px;
+  max-width: 95%;
+  margin: 60px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.calculator h2 {
+  text-align: center;
+  color: #263238;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.display {
+  width: 100%;
+  min-height: 85px;
+  background: #263238;
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  width: 100%;
+  min-height: 20px;
+  text-align: right;
+  color: #cbd5e1;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  width: 100%;
+  font-size: 30px;
+  color: white;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.buttons button {
+  height: 55px;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  background: #e4e9ef;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buttons button:hover {
+  background: #cbd5e1;
+}
+
+.buttons .clear {
+  background: #ef4444;
+  color: white;
+}
+
+.buttons .clear:hover {
+  background: #dc2626;
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    margin: 30px auto;
+    padding: 15px;
+  }
+
+  .buttons button {
+    height: 50px;
+    font-size: 18px;
+  }
+}
+
+```
+
+calculator.js
+
+```
+
+import React, { useState } from "react";
+import "./calculator.css";
+
+function Calculator() {
+  const [display, setDisplay] = useState("0");
+  const [expression, setExpression] = useState("");
+  const [firstNumber, setFirstNumber] = useState(null);
+  const [operator, setOperator] = useState(null);
+  const [newNumber, setNewNumber] = useState(false);
+
+  // Number function
+  const handleNumber = (num) => {
+    if (display === "Error") {
+      setDisplay(num);
+      setExpression(num);
+      setFirstNumber(null);
+      setOperator(null);
+      setNewNumber(false);
+      return;
+    }
+
+    if (newNumber) {
+      setDisplay(num);
+      setNewNumber(false);
+    } else {
+      setDisplay(display === "0" ? num : display + num);
+    }
+
+    setExpression((prev) => {
+      if (newNumber && operator !== null) {
+        return prev + num;
+      }
+      if (newNumber) {
+        return num;
+      }
+      return prev === "" ? num : prev + num;
+    });
+  };
+
+  // Decimal function
+  const handleDecimal = () => {
+    if (display === "Error") return;
+
+    if (newNumber) {
+      setDisplay("0.");
+      setNewNumber(false);
+    } else if (!display.includes(".")) {
+      setDisplay(display + ".");
+    }
+
+    setExpression((prev) => {
+      if (newNumber && operator !== null) {
+        return prev + "0.";
+      }
+      return prev === "" ? "0." : prev + ".";
+    });
+  };
+
+  // Operator function
+  const handleOperator = (op, symbol) => {
+    if (display === "Error") return;
+
+    if (firstNumber !== null && operator !== null && !newNumber) {
+      const current = Number(display);
+      let result;
+
+      switch (operator) {
+        case "+":
+          result = firstNumber + current;
+          break;
+        case "-":
+          result = firstNumber - current;
+          break;
+        case "*":
+          result = firstNumber * current;
+          break;
+        case "/":
+          if (current === 0) {
+            setDisplay("Error");
+            setExpression("Error");
+            setFirstNumber(null);
+            setOperator(null);
+            setNewNumber(true);
+            return;
+          }
+          result = firstNumber / current;
+          break;
+        default:
+          return;
+      }
+
+      result = Number(result.toFixed(10));
+      setDisplay(String(result));
+      setFirstNumber(result);
+      setExpression(String(result) + " " + symbol + " ");
+    } else {
+      setFirstNumber(Number(display));
+      setExpression(display + " " + symbol + " ");
+    }
+
+    setOperator(op);
+    setNewNumber(true);
+  };
+
+  // Equal function
+  const calculate = () => {
+    if (firstNumber === null || operator === null || newNumber) {
+      return;
+    }
+
+    const secondNumber = Number(display);
+    let result;
+
+    switch (operator) {
+      case "+":
+        result = firstNumber + secondNumber;
+        break;
+      case "-":
+        result = firstNumber - secondNumber;
+        break;
+      case "*":
+        result = firstNumber * secondNumber;
+        break;
+      case "/":
+        if (secondNumber === 0) {
+          setDisplay("Error");
+          setExpression("Error");
+          setFirstNumber(null);
+          setOperator(null);
+          setNewNumber(true);
+          return;
+        }
+        result = firstNumber / secondNumber;
+        break;
+      default:
+        return;
+    }
+
+    const answer = String(Number(result.toFixed(10)));
+
+    setDisplay(answer);
+    setExpression(firstNumber + " " + operator + " " + secondNumber + " =");
+    setFirstNumber(null);
+    setOperator(null);
+    setNewNumber(true);
+  };
+
+  // Clear function
+  const clear = () => {
+    setDisplay("0");
+    setExpression("");
+    setFirstNumber(null);
+    setOperator(null);
+    setNewNumber(false);
+  };
+
+  return (
+    <div className="calculator">
+      <h2>Simple Calculator</h2>
+
+      <div className="display">
+        <div className="expression">{expression}</div>
+        <div className="result">{display}</div>
+      </div>
+
+      <div className="buttons">
+        <button onClick={clear} className="clear">C</button>
+        <button onClick={() => handleOperator("/", "÷")}>÷</button>
+        <button onClick={() => handleOperator("*", "×")}>×</button>
+        <button onClick={() => handleOperator("-", "−")}>−</button>
+
+        <button onClick={() => handleNumber("7")}>7</button>
+        <button onClick={() => handleNumber("8")}>8</button>
+        <button onClick={() => handleNumber("9")}>9</button>
+        <button onClick={() => handleOperator("+", "+")}>+</button>
+
+        <button onClick={() => handleNumber("4")}>4</button>
+        <button onClick={() => handleNumber("5")}>5</button>
+        <button onClick={() => handleNumber("6")}>6</button>
+        <button onClick={calculate}>=</button>
+
+        <button onClick={() => handleNumber("1")}>1</button>
+        <button onClick={() => handleNumber("2")}>2</button>
+        <button onClick={() => handleNumber("3")}>3</button>
+        <button onClick={handleDecimal}>.</button>
+
+        <button onClick={() => handleNumber("0")}>0</button>
+      </div>
+    </div>
+  );
+}
+
+export default Calculator;
+
+
+```
+
+app.css
+
+```
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+```
+index.css
+
+```
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+}
+
+```
+index.js
+
+```
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+
+const root = ReactDOM.createRoot(
+  document.getElementById("root")
+);
+
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+```
+
 # OUTPUT
+
+![alt text](<Screenshot 2026-12-04 161954.png>)
+
+
 # RESULT
 The program for developing a simple calculator in React.js is executed successful
->>>>>>> bc44d850dd4ce93634bc7bc7cc843b7dc4c88003
+
